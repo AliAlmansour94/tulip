@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة التوليب S</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbeef3,#170c22);--card:light-dark(#ffffff,#24122f);--ink:light-dark(#2a1033,#f7eaf3);--mute:light-dark(#7a5a80,#bfa3c6);--rose:#ff4f8b;--vio:light-dark(#6d3fd6,#a98bff);--line:light-dark(#efd5e1,#3a2147);--soft:light-dark(#fde3ec,#311a3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"El Messiri","IBM Plex Sans Arabic",serif;line-height:1.15;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(160deg,#3b1466,#7a1f5c 60%,#ff4f8b);color:#fff;padding:22px 16px 64px}
+.wrap{max-width:560px;margin:0 auto}
+header h1{font-size:clamp(34px,9vw,48px)}
+header p{margin:6px 0 0;opacity:.85}
+header .made{display:inline-block;margin:0 0 8px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:14px;opacity:1}
+header .sig{font-family:"El Messiri",serif;font-size:18px;opacity:.95}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-top:18px}
+.pl{background:rgba(255,255,255,.14);border-radius:16px;padding:10px 12px;text-align:center}
+.pl b{display:block;font-size:17px;overflow-wrap:anywhere}
+.pl small{opacity:.85}
+.pl.me{background:rgba(255,255,255,.26)}
+.vs{font-family:"El Messiri",serif;font-size:20px;opacity:.8}
+</style>
+<header>
+  <div class="wrap">
+    <p class="made">سويتها لك وعشانك 🌷</p>
+    <h1>لعبة التوليب S</h1>
+    <p>لعبة صغيرة تقرّبنا وإحنا بعيد، ونشوف فيها مين يعرف الثاني أكثر.. واللي يخسر ينفّذ</p>
+    <p class="sig">— علي</p>
+    <div class="score" id="score"></div>
+  </div>
+</header>
+
+<style>
+main{margin-top:-44px;padding:0 16px 40px}
+.card{background:var(--card);border-radius:24px;padding:22px 18px;box-shadow:0 18px 40px -20px rgba(80,20,90,.45);border:1px solid var(--line)}
+.tag{display:inline-block;background:var(--soft);color:var(--rose);font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}
+.q{font-size:clamp(26px,7vw,34px);margin:14px 0 6px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+input[type=text]{width:100%;font-size:18px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.pri{background:var(--rose);color:#fff}
+.sec{background:var(--soft);color:var(--ink)}
+.ghost{background:transparent;color:var(--vio);min-height:44px;padding:6px 4px;text-decoration:underline}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0}
+.ans div{background:var(--soft);border-radius:16px;padding:12px;text-align:center}
+.ans small{color:var(--mute);display:block}
+.ans b{font-size:22px;overflow-wrap:anywhere}
+.res{text-align:center;margin-top:6px}
+.res h2{font-size:clamp(26px,7vw,32px);color:var(--rose)}
+.dare{margin:16px 0;border-radius:20px;padding:22px 16px;background:linear-gradient(150deg,#4a1c7a,#c42f77);color:#fff;text-align:center;font-size:21px;font-weight:700;min-height:120px;display:flex;align-items:center;justify-content:center}
+.dare.spin{filter:blur(.6px);opacity:.85}
+.wait{display:flex;align-items:center;gap:10px;color:var(--mute);margin:14px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rose);animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.25;transform:scale(.7)}}
+.slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.slots button{background:var(--soft);color:var(--ink);border:2px solid transparent}
+.slots button[aria-pressed=true]{border-color:var(--rose);background:var(--card)}
+.ok{color:#18a058;font-weight:700}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+label{font-weight:700;display:block;margin-bottom:6px}
+</style>
+<main>
+  <div class="wrap">
+    <section class="card" id="stage">
+      <p class="hint">جاري التحميل…</p>
+    </section>
+    <p class="note" id="conn"></p>
+  </div>
+</main>
+
+<script src="mqtt.min.js"></script>
+<script>
+{
+const Q=["كم عمر {s}؟","وش لون {s} المفضل؟","وش أكلة {s} المفضلة؟","وش أكثر مشروب يطلبه {s}؟","كم ساعة نام {s} أمس؟","وش أول شي يسويه {s} إذا صحى؟","وين يتمنى {s} يسافر؟","وش أكثر شي يضايق {s}؟","كم أخ وأخت عند {s}؟","وش أكثر تطبيق يفتحه {s}؟","وش مقاس جزمة {s}؟","وش أكثر كلمة يقولها {s}؟","وش يخاف منه {s}؟","وش الفصل المفضل عند {s}؟","وش الحلا المفضل عند {s}؟","كم كوب قهوة يشرب {s} باليوم؟","وش آخر شي اشتراه {s}؟","لو {s} يقدر يتعلم أي مهارة الحين، وش بتكون؟","وش يسوي {s} إذا زعل؟","متى يكون {s} في أحسن مزاجه: صبح، عصر ولا ليل؟","وش نوع الأفلام المفضل عند {s}؟","ليل ولا نهار: وش يفضل {s}؟","قهوة ولا شاي: وش يختار {s}؟","بحر ولا بر: وش يختار {s}؟","وش الحلم اللي يبي {s} يحققه هالسنة؟","كم نسبة شحن جوال {s} الحين؟","وش آخر أغنية سمعها {s}؟","وش أكثر لون في ملابس {s}؟","وش أكثر شي يضحّك {s}؟","وش يطلب {s} أول ما يدخل مطعم؟","كم ساعة يقضي {s} على الجوال باليوم تقريبًا؟","وش الرقم المفضل عند {s}؟","مين أقرب شخص لـ{s} في العائلة؟","وش أحلى هدية جت {s}؟","وش أكثر شي يحبه {s} في نفسه؟","وش أول شي لاحظه {s} في الثاني؟","لو {s} يختار مدينة يعيش فيها، وش بتكون؟","وش العادة اللي يبي {s} يتركها؟"];
+const D=["أرسل فويس تقول فيه ٣ أشياء تحبها في الثاني","أرسل أقدم صورة لك في الجوال","غنّ مقطع من أغنية في فويس","غيّر صورة البروفايل للي يختارها الثاني لمدة ساعة","اكتب رسالة حب بأسلوب خطاب رسمي جدًا","أرسل سكرين شوت لآخر شي بحثت عنه","قل أول ذكرى عندك مع الثاني","سجّل فويس تقلّد فيه طريقة كلام الثاني","خلّ الثاني يختار لك اسم يحفظك فيه يوم كامل","صوّر اللي قدامك الحين بدون ترتيب وأرسله","اعترف بشي خفيف ما قلته قبل","ارسم رسمة بإصبعك على الجوال وأرسلها","اكتب ٤ أبيات شعر للثاني، حتى لو ما كانت موزونة","فويس درامي: «خسرت لأنك أذكى مني»","اسمع أغنية يختارها الثاني كاملة وعطه رأيك","صف يومكم المثالي بالتفصيل","أرسل ٥ إيموجيات تعبّر عن شعورك وفسّر كل وحدة","قل نكتة، وإذا ما ضحك الثاني قل وحدة ثانية","أرسل سيلفي بأغرب تعبير وجه","فويس ٣٠ ثانية تمدح فيه الثاني بدون توقف","الثاني يسألك أي سؤال وتجاوب بصراحة","أرسل سكرين شوت لآخر ٥ إيموجيات استخدمتها","اكتب اسم الثاني بخط يدك على ورقة وصوّرها","قل وش أول انطباع أخذته عن الثاني","سجّل فويس تقرأ فيه رسالة يكتبها لك الثاني","عطِ الثاني لقب جديد وفسّر ليش","أرسل صورة لشي يذكرك بالثاني","فويس بلهجة غير لهجتك لمدة ٢٠ ثانية","وعد صغير تنفذه للثاني هالأسبوع","الثاني يخترع لك أمر من عنده"];
+const $=i=>document.getElementById(i);
+const KEY="tulipS_v1";
+const rnd=()=>Math.floor(Math.random()*1e9);
+let me;try{me=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(!me)me={s:0,n:"",code:"",seed:rnd(),r:0,L:0,lc:-1,a:null,q:null,v:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(me))}catch(e){}};
+let net=null,peers={},lastKey="",animR=-1,status="connecting";
+const PID=Math.random().toString(36).slice(2,12);
+const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt"];
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function keyFor(code){const base=await crypto.subtle.importKey("raw",enc.encode(code),"PBKDF2",false,["deriveKey"]);
+ const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode("tulip-s-salt-v1"),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+ const h=new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode("tulip-s-topic|"+code)));
+ return{key,topic:"tls/"+[...h.slice(0,16)].map(b=>b.toString(16).padStart(2,"0")).join("")}}
+async function seal(obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},net.key,enc.encode(JSON.stringify(obj)));return b64(iv)+"."+b64(ct)}
+async function open_(txt){const[a,b]=String(txt).split(".");const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(a)},net.key,unb64(b));return JSON.parse(dec.decode(pt))}
+function stateOf(){return{s:me.s,n:me.n,r:me.r,seed:me.seed,L:me.L,a:me.a,q:me.q,v:me.v}}
+async function send(){if(!net||!net.clients.length)return;try{const msg=await seal({id:PID,t:Date.now(),st:stateOf()});for(const c of net.clients)if(c.connected)c.publish(net.topic,msg,{qos:0,retain:false})}catch(e){}}
+async function connect(){if(net){for(const c of net.clients)try{c.end(true)}catch(e){}clearInterval(net.hb)}
+ peers={};status="connecting";render(true);
+ if(!window.mqtt||!crypto.subtle){status="off";render(true);return}
+ const k=await keyFor(me.code);net={key:k.key,topic:k.topic,clients:[]};
+ for(const url of BROKERS){try{const c=mqtt.connect(url,{clientId:"t"+PID+Math.random().toString(36).slice(2,6),clean:true,connectTimeout:8000,reconnectPeriod:3000,keepalive:30});
+  c.on("connect",()=>{c.subscribe(net.topic,{qos:0});status="on";$("conn").textContent="";send();render()});
+  c.on("message",async(t,p)=>{try{const m=await open_(dec.decode(p));if(!m||m.id===PID||!m.st)return;const st=m.st;
+   const clean={s:st.s===1||st.s===2?st.s:0,n:String(st.n||"").slice(0,20),r:Math.max(0,Math.min(9999,st.r|0)),seed:st.seed|0,L:Math.max(0,st.L|0),a:st.a&&typeof st.a.t==="string"?{r:st.a.r|0,t:st.a.t.slice(0,60)}:null,q:st.q&&typeof st.q.t==="string"?{r:st.q.r|0,t:st.q.t.slice(0,90)}:null,v:st.v?{r:st.v.r|0,ok:!!st.v.ok}:null};
+   const isNew=!peers[m.id];peers[m.id]={st:clean,seen:Date.now()};if(isNew)send();render()}catch(e){}});
+  c.on("offline",()=>{if(!net.clients.some(x=>x.connected)){status="connecting";$("conn").textContent="جاري إعادة الاتصال…";render()}});
+  net.clients.push(c)}catch(e){}}
+ net.hb=setInterval(()=>{const now=Date.now();let ch=false;for(const id in peers)if(now-peers[id].seen>15000){delete peers[id];ch=true}send();if(ch)render()},4000);
+ setTimeout(()=>{if(net&&!net.clients.some(c=>c.connected)){status="off";render(true)}},20000)}
+
+function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function order(n,seed){const r=mul(seed),o=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o}
+const norm=t=>String(t||"").trim().toLowerCase().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ");
+
+function other(){const p=Object.values(peers).find(p=>p.st.s&&p.st.s!==me.s);return p?p.st:null}
+function clash(){return Object.values(peers).some(p=>p.st.s===me.s)}
+function push(){save();send()}
+function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){if(k==="on")for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else if(k==="cls")e.className=attrs[k];else e.setAttribute(k,attrs[k])}for(const c of kids)if(c!=null)e.append(c);return e}
+
+function sync(){const o=other();if(o&&typeof o.r==="number"&&o.r>me.r){me.r=o.r;push()}
+ const R=me.r,subj=R%2===0?1:2,sp=me.s===subj?me:o;
+ if(o&&sp&&sp.v&&sp.v.r===R){const loser=sp.v.ok?subj:3-subj;if(loser===me.s&&me.lc!==R){me.L++;me.lc=R;push()}}}
+
+function names(){const o=other();const n={};n[me.s]=me.n||"أنت";if(o)n[o.s]=o.n||"الطرف الثاني";else n[3-me.s]="الطرف الثاني";return n}
+
+function renderScore(){const s=$("score");s.textContent="";if(!me.s)return;const o=other(),n=names();
+ const box=(slot,L,isMe)=>el("div",{cls:"pl"+(isMe?" me":"")},el("b",{},n[slot]+(isMe?" (أنت)":"")),el("small",{},"خسر "+(L||0)+" مرات"));
+ const a=me.s===1?box(1,me.L,true):box(1,o&&o.L,false),b=me.s===2?box(2,me.L,true):box(2,o&&o.L,false);
+ s.append(a,el("span",{cls:"vs"},"ضد"),b)}
+
+function setup(st){let slot=me.s||0;
+ const inp=el("input",{type:"text",id:"nm",maxlength:"20",placeholder:"مثلًا: علي",autocomplete:"off"});inp.value=me.n||"";
+ const b1=el("button",{type:"button","aria-pressed":String(slot===1)},"اللاعب الأول"),b2=el("button",{type:"button","aria-pressed":String(slot===2)},"اللاعب الثاني");
+ const pick=s=>{slot=s;b1.setAttribute("aria-pressed",s===1);b2.setAttribute("aria-pressed",s===2)};
+ b1.onclick=()=>pick(1);b2.onclick=()=>pick(2);
+ const ci=el("input",{type:"text",id:"rc",maxlength:"40",placeholder:"رمز تتفقون عليه",autocomplete:"off",autocapitalize:"off",spellcheck:"false"});ci.value=me.code||"";
+ const err=el("p",{cls:"hint"});
+ const go=el("button",{cls:"pri",type:"button"},"ابدأ");
+ go.onclick=()=>{const n=inp.value.trim(),c=ci.value.trim();if(!n){err.textContent="اكتب اسمك أول.";return}if(!slot){err.textContent="اختر رقمك: واحد منكم الأول والثاني الثاني.";return}if(c.length<6){err.textContent="رمز الغرفة لازم يكون ٦ حروف أو أكثر.";return}
+  const changed=c!==me.code;me.n=n.slice(0,20);me.s=slot;me.code=c;save();if(changed||!net)connect();else push();render(true)};
+ st.append(el("span",{cls:"tag"},"قبل نبدأ"),el("h2",{cls:"q"},"مين أنت؟"),el("label",{for:"nm"},"اسمك"),inp,el("p",{cls:"hint",style:"margin-top:14px"},"اتفقوا: واحد يختار الأول والثاني يختار الثاني."),el("div",{cls:"slots"},b1,b2),el("label",{for:"rc"},"رمز الغرفة"),ci,el("p",{cls:"hint",style:"margin-top:6px"},"اكتبوا نفس الرمز بالضبط. الإجابات تنشفر بهالرمز، فما يقدر يقراها إلا اللي يعرفه."),err,go)}
+
+function waiting(st,text){st.append(el("div",{cls:"wait"},el("span",{cls:"dot"}),el("span",{},text)))}
+
+function render(force){sync();renderScore();
+ const st=$("stage"),o=other(),R=me.r,subj=R%2===0?1:2,amSubj=me.s===subj,n=names();
+ const sp=amSubj?me:o,gp=amSubj?o:me;
+ const myA=me.a&&me.a.r===R?me.a.t:null,oA=o&&o.a&&o.a.r===R?o.a.t:null;
+ const cq=sp&&sp.q&&sp.q.r===R?sp.q.t:null;
+ const v=sp&&sp.v&&sp.v.r===R?sp.v.ok:null;
+ const key=JSON.stringify([me.s,!!me.n,status,!!o,clash(),o&&o.n,me.n,R,!!myA,!!oA,cq,v,o&&o.seed]);
+ if(!force&&key===lastKey)return;lastKey=key;st.textContent="";
+ if(!me.s||!me.n||!me.code){setup(st);return}
+ if(status==="off"){st.append(el("span",{cls:"tag"},"ما قدرنا نوصل"),el("h2",{cls:"q"},"اللعب يحتاج اتصال بين الجوالين"),el("p",{cls:"hint"},"تأكد من الإنترنت وجرّب مرة ثانية."),el("button",{cls:"sec",type:"button",on:{click:connect}},"إعادة المحاولة"));return}
+ if(!o){st.append(el("span",{cls:"tag"},"أهلًا "+me.n),el("h2",{cls:"q"},"بانتظار الطرف الثاني"),el("p",{cls:"hint"},"أول ما يفتح الرابط ويختار «"+(me.s===1?"اللاعب الثاني":"اللاعب الأول")+"» ويكتب نفس رمز الغرفة، تبدأ اللعبة."));waiting(st,status==="connecting"?"جاري الاتصال…":"متصل، ننتظر…");st.append(el("button",{cls:"ghost",type:"button",on:{click:()=>{me.s=0;push();render(true)}}},"غيّر اسمي أو رقمي أو الرمز"));return}
+ if(clash()){st.append(el("h2",{cls:"q"},"اخترتوا نفس الرقم"),el("p",{cls:"hint"},"واحد منكم يكون الأول والثاني يكون الثاني."),el("button",{cls:"sec",type:"button",on:{click:()=>{me.s=0;push();render(true)}}},"أغيّر رقمي"));return}
+ const seed=Math.min(me.seed,o.seed||me.seed);
+ const qo=order(Q.length,seed),dO=order(D.length,seed+7);
+ const qText=cq||Q[qo[R%Q.length]].replaceAll("{s}",n[subj]);
+ st.append(el("span",{cls:"tag"},"الجولة "+(R+1)+" · السؤال عن "+n[subj]),el("h2",{cls:"q"},qText));
+
+ if(myA==null){
+  st.append(el("p",{cls:"hint"},amSubj?"السؤال عنك: اكتب الإجابة الصحيحة، و"+n[3-subj]+" بيخمّن.":"خمّن إجابة "+n[subj]+". لو غلطت تنفّذ الأمر."));
+  const inp=el("input",{type:"text",id:"ans",maxlength:"60",placeholder:"إجابتك",autocomplete:"off"});
+  const send=()=>{const t=inp.value.trim();if(!t)return;me.a={r:R,t:t.slice(0,60)};push();render(true)};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+  st.append(el("div",{cls:"row"},inp),el("div",{cls:"row",style:"margin-top:10px"},el("button",{cls:"pri",type:"button",on:{click:send}},"أرسل الإجابة")));
+  if(oA!=null)st.append(el("p",{cls:"ok",style:"margin-top:12px"},n[3-me.s]+" جاوب ✓"));
+  if(amSubj&&oA==null){
+   const box=el("div",{style:"margin-top:14px"});
+   const open=el("button",{cls:"ghost",type:"button"},"أكتب سؤال من عندي");
+   open.onclick=()=>{box.textContent="";const qi=el("input",{type:"text",id:"cq",maxlength:"90",placeholder:"اكتب سؤالك عن نفسك",autocomplete:"off"});box.append(el("label",{for:"cq"},"سؤالك"),qi,el("div",{cls:"row",style:"margin-top:10px"},el("button",{cls:"sec",type:"button",on:{click:()=>{const t=qi.value.trim();if(!t)return;me.q={r:R,t:t.slice(0,90)};push();render(true)}}},"اعتمد السؤال")));qi.focus()};
+   box.append(open);st.append(box)}
+  if(!amSubj||oA==null)st.append(el("button",{cls:"ghost",type:"button",on:{click:()=>{me.r=R+1;push();render(true)}}},"تخطّ السؤال"));
+  return}
+ if(oA==null){st.append(el("p",{cls:"hint"},"إجابتك: "+myA));waiting(st,"بانتظار إجابة "+n[3-me.s]+"…");return}
+
+ const sA=amSubj?myA:oA,gA=amSubj?oA:myA;
+ st.append(el("div",{cls:"ans"},el("div",{},el("small",{},"الصح عند "+n[subj]),el("b",{},sA)),el("div",{},el("small",{},"تخمين "+n[3-subj]),el("b",{},gA))));
+ if(v==null){
+  if(amSubj&&norm(sA)===norm(gA)){me.v={r:R,ok:true};push();setTimeout(()=>render(true));return}
+  if(amSubj){st.append(el("p",{cls:"hint"},"أنت الحكم: تخمينه صح؟"),el("div",{cls:"row"},el("button",{cls:"pri",type:"button",on:{click:()=>{me.v={r:R,ok:true};push();render(true)}}},"صح ✓"),el("button",{cls:"sec",type:"button",on:{click:()=>{me.v={r:R,ok:false};push();render(true)}}},"غلط ✗")))}
+  else waiting(st,"بانتظار حكم "+n[subj]+"…");
+  return}
+ const loser=v?subj:3-subj;
+ const dare=D[dO[R%D.length]];
+ const box=el("div",{cls:"dare"},dare);
+ st.append(el("div",{cls:"res"},el("h2",{},v?n[3-subj]+" خمّن صح!":n[3-subj]+" غلط!"),el("p",{cls:"hint",style:"margin:6px 0 0"},"الأمر على "+n[loser]+(loser===me.s?" (أنت)":""))),box,el("button",{cls:"pri",type:"button",style:"width:100%",on:{click:()=>{me.r=R+1;push();render(true)}}},"الجولة الجاية"));
+ if(animR!==R&&!matchMedia("(prefers-reduced-motion:reduce)").matches){animR=R;box.classList.add("spin");let i=0;const t=setInterval(()=>{box.textContent=D[Math.floor(Math.random()*D.length)];if(++i>14){clearInterval(t);box.classList.remove("spin");box.textContent=dare}},80)}else animR=R}
+
+render(true);
+if(me.s&&me.n&&me.code)connect();
+}
+</script>
+</body>
+</html>
