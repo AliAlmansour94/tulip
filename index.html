@@ -38,7 +38,7 @@ header .sig{font-family:"El Messiri",serif;font-size:18px;opacity:.95}
   <div class="wrap">
     <p class="made">سويتها لك وعشانك 🌷</p>
     <h1>لعبة التوليب S</h1>
-    <p>لعبة صغيرة تقرّبنا وإحنا بعيد، ونشوف فيها مين يعرف الثاني أكثر.. واللي يخسر ينفّذ</p>
+    <p>لعبة صغيرة تقرّبنا وإحنا بعيد، ونشوف فيها مين يعرف الثاني أكثر.. واللي يغلط ينفّذ</p>
     <p class="sig">— علي</p>
     <div class="score" id="score"></div>
   </div>
@@ -86,10 +86,10 @@ label{font-weight:700;display:block;margin-bottom:6px}
 <script src="mqtt.min.js"></script>
 <script>
 {
-const Q=["كم عمر {s}؟","وش لون {s} المفضل؟","وش أكلة {s} المفضلة؟","وش أكثر مشروب يطلبه {s}؟","كم ساعة نام {s} أمس؟","وش أول شي يسويه {s} إذا صحى؟","وين يتمنى {s} يسافر؟","وش أكثر شي يضايق {s}؟","كم أخ وأخت عند {s}؟","وش أكثر تطبيق يفتحه {s}؟","وش مقاس جزمة {s}؟","وش أكثر كلمة يقولها {s}؟","وش يخاف منه {s}؟","وش الفصل المفضل عند {s}؟","وش الحلا المفضل عند {s}؟","كم كوب قهوة يشرب {s} باليوم؟","وش آخر شي اشتراه {s}؟","لو {s} يقدر يتعلم أي مهارة الحين، وش بتكون؟","وش يسوي {s} إذا زعل؟","متى يكون {s} في أحسن مزاجه: صبح، عصر ولا ليل؟","وش نوع الأفلام المفضل عند {s}؟","ليل ولا نهار: وش يفضل {s}؟","قهوة ولا شاي: وش يختار {s}؟","بحر ولا بر: وش يختار {s}؟","وش الحلم اللي يبي {s} يحققه هالسنة؟","كم نسبة شحن جوال {s} الحين؟","وش آخر أغنية سمعها {s}؟","وش أكثر لون في ملابس {s}؟","وش أكثر شي يضحّك {s}؟","وش يطلب {s} أول ما يدخل مطعم؟","كم ساعة يقضي {s} على الجوال باليوم تقريبًا؟","وش الرقم المفضل عند {s}؟","مين أقرب شخص لـ{s} في العائلة؟","وش أحلى هدية جت {s}؟","وش أكثر شي يحبه {s} في نفسه؟","وش أول شي لاحظه {s} في الثاني؟","لو {s} يختار مدينة يعيش فيها، وش بتكون؟","وش العادة اللي يبي {s} يتركها؟"];
-const D=["أرسل فويس تقول فيه ٣ أشياء تحبها في الثاني","أرسل أقدم صورة لك في الجوال","غنّ مقطع من أغنية في فويس","غيّر صورة البروفايل للي يختارها الثاني لمدة ساعة","اكتب رسالة حب بأسلوب خطاب رسمي جدًا","أرسل سكرين شوت لآخر شي بحثت عنه","قل أول ذكرى عندك مع الثاني","سجّل فويس تقلّد فيه طريقة كلام الثاني","خلّ الثاني يختار لك اسم يحفظك فيه يوم كامل","صوّر اللي قدامك الحين بدون ترتيب وأرسله","اعترف بشي خفيف ما قلته قبل","ارسم رسمة بإصبعك على الجوال وأرسلها","اكتب ٤ أبيات شعر للثاني، حتى لو ما كانت موزونة","فويس درامي: «خسرت لأنك أذكى مني»","اسمع أغنية يختارها الثاني كاملة وعطه رأيك","صف يومكم المثالي بالتفصيل","أرسل ٥ إيموجيات تعبّر عن شعورك وفسّر كل وحدة","قل نكتة، وإذا ما ضحك الثاني قل وحدة ثانية","أرسل سيلفي بأغرب تعبير وجه","فويس ٣٠ ثانية تمدح فيه الثاني بدون توقف","الثاني يسألك أي سؤال وتجاوب بصراحة","أرسل سكرين شوت لآخر ٥ إيموجيات استخدمتها","اكتب اسم الثاني بخط يدك على ورقة وصوّرها","قل وش أول انطباع أخذته عن الثاني","سجّل فويس تقرأ فيه رسالة يكتبها لك الثاني","عطِ الثاني لقب جديد وفسّر ليش","أرسل صورة لشي يذكرك بالثاني","فويس بلهجة غير لهجتك لمدة ٢٠ ثانية","وعد صغير تنفذه للثاني هالأسبوع","الثاني يخترع لك أمر من عنده"];
+const Q=[["كم عمر {s}؟","كم عمر {s}؟"],["وش لون {s} المفضل؟","وش لون {s} المفضل؟"],["وش أكلة {s} المفضلة؟","وش أكلة {s} المفضلة؟"],["وش المشروب اللي يطلبه {s} دايم؟","وش المشروب اللي تطلبه {s} دايم؟"],["كم ساعة نام {s} أمس؟","كم ساعة نامت {s} أمس؟"],["وش أول شي يسويه {s} إذا صحى؟","وش أول شي تسويه {s} إذا صحت؟"],["لو {s} بيسافر بكرة، وين يروح؟","لو {s} بتسافر بكرة، وين تروح؟"],["وش أكثر شي يرفع ضغط {s}؟","وش أكثر شي يرفع ضغط {s}؟"],["وش التطبيق اللي يفتحه {s} أكثر شي؟","وش التطبيق اللي تفتحه {s} أكثر شي؟"],["وش الكلمة اللي يكررها {s} كثير؟","وش الكلمة اللي تكررها {s} كثير؟"],["وش الشي اللي يخاف منه {s}؟","وش الشي اللي تخاف منه {s}؟"],["شتاء ولا صيف: وش يفضّل {s}؟","شتاء ولا صيف: وش تفضّل {s}؟"],["وش الحلا المفضل عند {s}؟","وش الحلا المفضل عند {s}؟"],["قهوة ولا شاي: وش يختار {s}؟","قهوة ولا شاي: وش تختار {s}؟"],["وش آخر شي اشتراه {s} لنفسه؟","وش آخر شي اشترته {s} لنفسها؟"],["وش يسوي {s} إذا زعل؟","وش تسوي {s} إذا زعلت؟"],["متى يكون {s} في أحسن مزاجه: الصبح، العصر ولا الليل؟","متى تكون {s} في أحسن مزاجها: الصبح، العصر ولا الليل؟"],["وش نوع الأفلام اللي يحبها {s}؟","وش نوع الأفلام اللي تحبها {s}؟"],["بحر ولا بر: وش يختار {s}؟","بحر ولا بر: وش تختار {s}؟"],["وش الحلم اللي يبي {s} يحققه هالسنة؟","وش الحلم اللي تبي {s} تحققه هالسنة؟"],["كم نسبة شحن جوال {s} الحين؟","كم نسبة شحن جوال {s} الحين؟"],["وش آخر أغنية سمعها {s}؟","وش آخر أغنية سمعتها {s}؟"],["وش اللون اللي يكثر في ملابس {s}؟","وش اللون اللي يكثر في ملابس {s}؟"],["وش الشي اللي يضحّك {s} من قلب؟","وش الشي اللي يضحّك {s} من قلب؟"],["وش أول شي يطلبه {s} في المطعم؟","وش أول شي تطلبه {s} في المطعم؟"],["مين أقرب شخص لـ{s} في عائلته؟","مين أقرب شخص لـ{s} في عائلتها؟"],["وش أحلى هدية جت {s} في حياته؟","وش أحلى هدية جت {s} في حياتها؟"],["وش الصفة اللي يحبها {s} في نفسه؟","وش الصفة اللي تحبها {s} في نفسها؟"],["لو {s} يختار مدينة يعيش فيها، وش بتكون؟","لو {s} تختار مدينة تعيش فيها، وش بتكون؟"],["وش العادة اللي يبي {s} يتركها؟","وش العادة اللي تبي {s} تتركها؟"],["وش أول شي لفت انتباه {s} في {o}؟","وش أول شي لفت انتباه {s} في {o}؟"],["وش أكثر شي يحبه {s} في {o}؟","وش أكثر شي تحبه {s} في {o}؟"],["وش أحلى ذكرى يتذكرها {s} مع {o}؟","وش أحلى ذكرى تتذكرها {s} مع {o}؟"],["لو {s} يعطي {o} لقب، وش بيكون؟","لو {s} تعطي {o} لقب، وش بيكون؟"],["وش المكان اللي يتمنى {s} يروحه مع {o}؟","وش المكان اللي تتمنى {s} تروحه مع {o}؟"],["وش الأغنية اللي تذكّر {s} بـ{o}؟","وش الأغنية اللي تذكّر {s} بـ{o}؟"],["كم مرة يفكر {s} في {o} باليوم تقريبًا؟","كم مرة تفكر {s} في {o} باليوم تقريبًا؟"],["وش أكثر إيموجي يرسله {s} لـ{o}؟","وش أكثر إيموجي ترسله {s} لـ{o}؟"],["وش الأكلة اللي يتمنى {s} إن {o} تطبخها له؟","وش الأكلة اللي تتمنى {s} إن {o} يطبخها لها؟"],["وش الشي اللي يبي {s} يغيّره في روتينه؟","وش الشي اللي تبي {s} تغيّره في روتينها؟"],["وش يسوي {s} أول ما يرجع البيت؟","وش تسوي {s} أول ما ترجع البيت؟"],["لو {s} يقدر يتعلم مهارة بيوم واحد، وش بتكون؟","لو {s} تقدر تتعلم مهارة بيوم واحد، وش بتكون؟"]];
+const D=[["أرسل فويس تقول فيه ٣ أشياء تحبها في {o}","أرسلي فويس تقولين فيه ٣ أشياء تحبينها في {o}"],["أرسل أقدم صورة عندك في الجوال","أرسلي أقدم صورة عندك في الجوال"],["غنّ لـ{o} مقطع من أغنية في فويس","غنّي لـ{o} مقطع من أغنية في فويس"],["خلّ {o} تختار لك صورة البروفايل لمدة ساعة","خلّي {o} يختار لك صورة البروفايل لمدة ساعة"],["اكتب لـ{o} رسالة غزل بأسلوب خطاب رسمي","اكتبي لـ{o} رسالة غزل بأسلوب خطاب رسمي"],["أرسل سكرين شوت لآخر ٣ أشياء بحثت عنها","أرسلي سكرين شوت لآخر ٣ أشياء بحثتي عنها"],["سجّل فويس تقلّد فيه طريقة كلام {o}","سجّلي فويس تقلّدين فيه طريقة كلام {o}"],["خلّ {o} تختار الاسم اللي تحفظها فيه بجوالك يوم كامل","خلّي {o} يختار الاسم اللي تحفظينه فيه بجوالك يوم كامل"],["صوّر اللي قدامك الحين بدون ترتيب وأرسله","صوّري اللي قدامك الحين بدون ترتيب وأرسليه"],["اعترف لـ{o} بشي خفيف ما قلته لها قبل","اعترفي لـ{o} بشي خفيف ما قلتيه له قبل"],["ارسم {o} بإصبعك على الجوال وأرسل الرسمة","ارسمي {o} بإصبعك على الجوال وأرسلي الرسمة"],["اكتب ٤ أبيات شعر في {o}، حتى لو ما كانت موزونة","اكتبي ٤ أبيات شعر في {o}، حتى لو ما كانت موزونة"],["سجّل فويس درامي تقول فيه: «أعترف إني ما ركّزت، وأوعدك أعرفك أكثر»","سجّلي فويس درامي تقولين فيه: «أعترف إني ما ركّزت، وأوعدك أعرفك أكثر»"],["اسمع أغنية تختارها {o} كاملة وعطها رأيك","اسمعي أغنية يختارها {o} كاملة وعطيه رأيك"],["اوصف يومكم المثالي مع بعض بالتفصيل","اوصفي يومكم المثالي مع بعض بالتفصيل"],["أرسل ٥ إيموجيات تعبّر عن شعورك تجاه {o} وفسّر كل وحدة","أرسلي ٥ إيموجيات تعبّر عن شعورك تجاه {o} وفسّري كل وحدة"],["قل نكتة، وإذا ما ضحكت {o} قل وحدة ثانية","قولي نكتة، وإذا ما ضحك {o} قولي وحدة ثانية"],["أرسل صورة لأغرب شي في غرفتك","أرسلي صورة لأغرب شي في غرفتك"],["سجّل فويس ٣٠ ثانية تمدح فيه {o} بدون ما توقف","سجّلي فويس ٣٠ ثانية تمدحين فيه {o} بدون ما توقفين"],["{o} تسألك أي سؤال، وتجاوب بصراحة","{o} يسألك أي سؤال، وتجاوبين بصراحة"],["أرسل سكرين شوت لآخر ٥ إيموجيات استخدمتها","أرسلي سكرين شوت لآخر ٥ إيموجيات استخدمتيها"],["اكتب اسم {o} بخط يدك على ورقة وصوّرها","اكتبي اسم {o} بخط يدك على ورقة وصوّريها"],["قل وش كان أول انطباع أخذته عن {o}","قولي وش كان أول انطباع أخذتيه عن {o}"],["اختر لـ{o} لقب جديد وقل ليش","اختاري لـ{o} لقب جديد وقولي ليش"],["أرسل صورة لشي حولك يذكّرك بـ{o}","أرسلي صورة لشي حولك يذكّرك بـ{o}"],["تكلّم بلهجة غير لهجتك في فويس ٢٠ ثانية","تكلّمي بلهجة غير لهجتك في فويس ٢٠ ثانية"],["قل لـ{o} وعد صغير بتنفذه لها هالأسبوع","قولي لـ{o} وعد صغير بتنفذينه له هالأسبوع"],["{o} تخترع لك أمر من عندها","{o} يخترع لك أمر من عنده"],["سوّ لـ{o} قائمة بـ٥ أغاني تذكّرك فيها","سوّي لـ{o} قائمة بـ٥ أغاني تذكّرك فيه"],["اكتب لـ{o} رسالة كأنك تكتبها لها بعد ١٠ سنين","اكتبي لـ{o} رسالة كأنك تكتبينها له بعد ١٠ سنين"],["قل لـ{o} ٣ أشياء تبي تسويها معها","قولي لـ{o} ٣ أشياء تبين تسوينها معه"],["أرسل فويس تقول فيه «تصبحين على خير» بأحلى طريقة عندك","أرسلي فويس تقولين فيه «تصبح على خير» بأحلى طريقة عندك"]];
 const $=i=>document.getElementById(i);
-const KEY="tulipS_v1";
+const KEY="tulipS_v2";
 const rnd=()=>Math.floor(Math.random()*1e9);
 let me;try{me=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 if(!me)me={s:0,n:"",code:"",seed:rnd(),r:0,L:0,lc:-1,a:null,q:null,v:null};
@@ -130,76 +130,80 @@ function clash(){return Object.values(peers).some(p=>p.st.s===me.s)}
 function push(){save();send()}
 function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){if(k==="on")for(const ev in attrs.on)e.addEventListener(ev,attrs.on[ev]);else if(k==="cls")e.className=attrs[k];else e.setAttribute(k,attrs[k])}for(const c of kids)if(c!=null)e.append(c);return e}
 
+const G=(slot,m,f)=>slot===1?m:f;
+const fill=(t,n,s)=>t.replaceAll("{s}",n[s]).replaceAll("{o}",n[3-s]);
 function sync(){const o=other();if(o&&typeof o.r==="number"&&o.r>me.r){me.r=o.r;push()}
  const R=me.r,subj=R%2===0?1:2,sp=me.s===subj?me:o;
- if(o&&sp&&sp.v&&sp.v.r===R){const loser=sp.v.ok?subj:3-subj;if(loser===me.s&&me.lc!==R){me.L++;me.lc=R;push()}}}
+ if(o&&sp&&sp.v&&sp.v.r===R&&!sp.v.ok){const loser=3-subj;if(loser===me.s&&me.lc!==R){me.L++;me.lc=R;push()}}}
 
-function names(){const o=other();const n={};n[me.s]=me.n||"أنت";if(o)n[o.s]=o.n||"الطرف الثاني";else n[3-me.s]="الطرف الثاني";return n}
+function names(){const o=other();const n={};n[me.s]=me.n||"أنت";if(o)n[o.s]=o.n||G(o.s,"الطرف الثاني","الطرف الثاني");else n[3-me.s]=G(3-me.s,"هو","هي");return n}
 
 function renderScore(){const s=$("score");s.textContent="";if(!me.s)return;const o=other(),n=names();
- const box=(slot,L,isMe)=>el("div",{cls:"pl"+(isMe?" me":"")},el("b",{},n[slot]+(isMe?" (أنت)":"")),el("small",{},"خسر "+(L||0)+" مرات"));
+ const box=(slot,L,isMe)=>el("div",{cls:"pl"+(isMe?" me":"")},el("b",{},n[slot]+(isMe?G(slot," (أنت)"," (أنتِ)"):"")),el("small",{},G(slot,"نفّذ ","نفّذت ")+(L||0)+" أوامر"));
  const a=me.s===1?box(1,me.L,true):box(1,o&&o.L,false),b=me.s===2?box(2,me.L,true):box(2,o&&o.L,false);
  s.append(a,el("span",{cls:"vs"},"ضد"),b)}
 
 function setup(st){let slot=me.s||0;
- const inp=el("input",{type:"text",id:"nm",maxlength:"20",placeholder:"مثلًا: علي",autocomplete:"off"});inp.value=me.n||"";
- const b1=el("button",{type:"button","aria-pressed":String(slot===1)},"اللاعب الأول"),b2=el("button",{type:"button","aria-pressed":String(slot===2)},"اللاعب الثاني");
+ const inp=el("input",{type:"text",id:"nm",maxlength:"20",placeholder:"اسمك",autocomplete:"off"});inp.value=me.n||"";
+ const b1=el("button",{type:"button","aria-pressed":String(slot===1)},"اللاعب الأول (هو)"),b2=el("button",{type:"button","aria-pressed":String(slot===2)},"اللاعبة الثانية (هي)");
  const pick=s=>{slot=s;b1.setAttribute("aria-pressed",s===1);b2.setAttribute("aria-pressed",s===2)};
  b1.onclick=()=>pick(1);b2.onclick=()=>pick(2);
  const ci=el("input",{type:"text",id:"rc",maxlength:"40",placeholder:"رمز تتفقون عليه",autocomplete:"off",autocapitalize:"off",spellcheck:"false"});ci.value=me.code||"";
  const err=el("p",{cls:"hint"});
  const go=el("button",{cls:"pri",type:"button"},"ابدأ");
- go.onclick=()=>{const n=inp.value.trim(),c=ci.value.trim();if(!n){err.textContent="اكتب اسمك أول.";return}if(!slot){err.textContent="اختر رقمك: واحد منكم الأول والثاني الثاني.";return}if(c.length<6){err.textContent="رمز الغرفة لازم يكون ٦ حروف أو أكثر.";return}
+ go.onclick=()=>{const n=inp.value.trim(),c=ci.value.trim();if(!n){err.textContent="اكتب اسمك أول.";return}if(!slot){err.textContent="اختر: هو اللاعب الأول، وهي اللاعبة الثانية.";return}if(c.length<6){err.textContent="رمز الغرفة لازم يكون ٦ حروف أو أكثر.";return}
   const changed=c!==me.code;me.n=n.slice(0,20);me.s=slot;me.code=c;save();if(changed||!net)connect();else push();render(true)};
- st.append(el("span",{cls:"tag"},"قبل نبدأ"),el("h2",{cls:"q"},"مين أنت؟"),el("label",{for:"nm"},"اسمك"),inp,el("p",{cls:"hint",style:"margin-top:14px"},"اتفقوا: واحد يختار الأول والثاني يختار الثاني."),el("div",{cls:"slots"},b1,b2),el("label",{for:"rc"},"رمز الغرفة"),ci,el("p",{cls:"hint",style:"margin-top:6px"},"اكتبوا نفس الرمز بالضبط. الإجابات تنشفر بهالرمز، فما يقدر يقراها إلا اللي يعرفه."),err,go)}
+ st.append(el("span",{cls:"tag"},"قبل نبدأ"),el("h2",{cls:"q"},"مين أنت؟"),el("label",{for:"nm"},"اسمك"),inp,el("p",{cls:"hint",style:"margin-top:14px"},"هو يختار «اللاعب الأول»، وهي تختار «اللاعبة الثانية»."),el("div",{cls:"slots"},b1,b2),el("label",{for:"rc"},"رمز الغرفة"),ci,el("p",{cls:"hint",style:"margin-top:6px"},"اكتبوا نفس الرمز بالضبط. الإجابات تنشفر بهالرمز، فما يقدر يقراها إلا اللي يعرفه."),err,go)}
 
 function waiting(st,text){st.append(el("div",{cls:"wait"},el("span",{cls:"dot"}),el("span",{},text)))}
 
 function render(force){sync();renderScore();
- const st=$("stage"),o=other(),R=me.r,subj=R%2===0?1:2,amSubj=me.s===subj,n=names();
- const sp=amSubj?me:o,gp=amSubj?o:me;
+ const st=$("stage"),o=other(),R=me.r,subj=R%2===0?1:2,gs=3-subj,amSubj=me.s===subj,n=names(),ms=me.s,os=3-me.s;
+ const sp=amSubj?me:o;
  const myA=me.a&&me.a.r===R?me.a.t:null,oA=o&&o.a&&o.a.r===R?o.a.t:null;
  const cq=sp&&sp.q&&sp.q.r===R?sp.q.t:null;
  const v=sp&&sp.v&&sp.v.r===R?sp.v.ok:null;
- const key=JSON.stringify([me.s,!!me.n,status,!!o,clash(),o&&o.n,me.n,R,!!myA,!!oA,cq,v,o&&o.seed]);
+ const key=JSON.stringify([me.s,!!me.n,!!me.code,status,!!o,clash(),o&&o.n,me.n,R,!!myA,!!oA,cq,v,o&&o.seed]);
  if(!force&&key===lastKey)return;lastKey=key;st.textContent="";
  if(!me.s||!me.n||!me.code){setup(st);return}
- if(status==="off"){st.append(el("span",{cls:"tag"},"ما قدرنا نوصل"),el("h2",{cls:"q"},"اللعب يحتاج اتصال بين الجوالين"),el("p",{cls:"hint"},"تأكد من الإنترنت وجرّب مرة ثانية."),el("button",{cls:"sec",type:"button",on:{click:connect}},"إعادة المحاولة"));return}
- if(!o){st.append(el("span",{cls:"tag"},"أهلًا "+me.n),el("h2",{cls:"q"},"بانتظار الطرف الثاني"),el("p",{cls:"hint"},"أول ما يفتح الرابط ويختار «"+(me.s===1?"اللاعب الثاني":"اللاعب الأول")+"» ويكتب نفس رمز الغرفة، تبدأ اللعبة."));waiting(st,status==="connecting"?"جاري الاتصال…":"متصل، ننتظر…");st.append(el("button",{cls:"ghost",type:"button",on:{click:()=>{me.s=0;push();render(true)}}},"غيّر اسمي أو رقمي أو الرمز"));return}
- if(clash()){st.append(el("h2",{cls:"q"},"اخترتوا نفس الرقم"),el("p",{cls:"hint"},"واحد منكم يكون الأول والثاني يكون الثاني."),el("button",{cls:"sec",type:"button",on:{click:()=>{me.s=0;push();render(true)}}},"أغيّر رقمي"));return}
+ const reset=el("button",{cls:"ghost",type:"button",on:{click:()=>{me.s=0;push();render(true)}}},G(ms,"غيّر اسمي أو الرمز","غيّري اسمي أو الرمز"));
+ if(status==="off"){st.append(el("span",{cls:"tag"},"ما قدرنا نوصل"),el("h2",{cls:"q"},"فيه مشكلة في الاتصال"),el("p",{cls:"hint"},G(ms,"تأكد من الإنترنت وجرّب مرة ثانية.","تأكدي من الإنترنت وجرّبي مرة ثانية.")),el("button",{cls:"sec",type:"button",on:{click:connect}},"إعادة المحاولة"));return}
+ if(!o){st.append(el("span",{cls:"tag"},"أهلًا "+me.n),el("h2",{cls:"q"},G(os,"بانتظاره يدخل","بانتظارها تدخل")),el("p",{cls:"hint"},G(os,"أول ما يفتح الرابط ويختار «اللاعب الأول» ويكتب نفس رمز الغرفة، تبدأ اللعبة.","أول ما تفتح الرابط وتختار «اللاعبة الثانية» وتكتب نفس رمز الغرفة، تبدأ اللعبة.")));waiting(st,status==="connecting"?"جاري الاتصال…":"متصل، ننتظر…");st.append(reset);return}
+ if(clash()){st.append(el("h2",{cls:"q"},"اخترتوا نفس الخانة"),el("p",{cls:"hint"},"هو يكون «اللاعب الأول» وهي تكون «اللاعبة الثانية»."),el("button",{cls:"sec",type:"button",on:{click:()=>{me.s=0;push();render(true)}}},G(ms,"أغيّر اختياري","أغيّر اختياري")));return}
  const seed=Math.min(me.seed,o.seed||me.seed);
  const qo=order(Q.length,seed),dO=order(D.length,seed+7);
- const qText=cq||Q[qo[R%Q.length]].replaceAll("{s}",n[subj]);
+ const qText=cq||fill(Q[qo[R%Q.length]][subj-1],n,subj);
  st.append(el("span",{cls:"tag"},"الجولة "+(R+1)+" · السؤال عن "+n[subj]),el("h2",{cls:"q"},qText));
 
  if(myA==null){
-  st.append(el("p",{cls:"hint"},amSubj?"السؤال عنك: اكتب الإجابة الصحيحة، و"+n[3-subj]+" بيخمّن.":"خمّن إجابة "+n[subj]+". لو غلطت تنفّذ الأمر."));
-  const inp=el("input",{type:"text",id:"ans",maxlength:"60",placeholder:"إجابتك",autocomplete:"off"});
-  const send=()=>{const t=inp.value.trim();if(!t)return;me.a={r:R,t:t.slice(0,60)};push();render(true)};
-  inp.addEventListener("keydown",e=>{if(e.key==="Enter")send()});
-  st.append(el("div",{cls:"row"},inp),el("div",{cls:"row",style:"margin-top:10px"},el("button",{cls:"pri",type:"button",on:{click:send}},"أرسل الإجابة")));
-  if(oA!=null)st.append(el("p",{cls:"ok",style:"margin-top:12px"},n[3-me.s]+" جاوب ✓"));
+  st.append(el("p",{cls:"hint"},amSubj?G(ms,"السؤال عنك: اكتب الإجابة الصحيحة، و"+n[gs]+" بتخمّن.","السؤال عنك: اكتبي الإجابة الصحيحة، و"+n[gs]+" بيخمّن."):G(ms,"خمّن إجابة "+n[subj]+". لو غلطت تنفّذ أمر.","خمّني إجابة "+n[subj]+". لو غلطتي تنفّذين أمر.")));
+  const inp=el("input",{type:"text",id:"ans",maxlength:"60",placeholder:G(ms,"إجابتك","إجابتك"),autocomplete:"off"});
+  const send_=()=>{const t=inp.value.trim();if(!t)return;me.a={r:R,t:t.slice(0,60)};push();render(true)};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")send_()});
+  st.append(el("div",{cls:"row"},inp),el("div",{cls:"row",style:"margin-top:10px"},el("button",{cls:"pri",type:"button",on:{click:send_}},G(ms,"أرسل الإجابة","أرسلي الإجابة"))));
+  if(oA!=null)st.append(el("p",{cls:"ok",style:"margin-top:12px"},n[os]+G(os," جاوب ✓"," جاوبت ✓")));
   if(amSubj&&oA==null){
    const box=el("div",{style:"margin-top:14px"});
    const open=el("button",{cls:"ghost",type:"button"},"أكتب سؤال من عندي");
-   open.onclick=()=>{box.textContent="";const qi=el("input",{type:"text",id:"cq",maxlength:"90",placeholder:"اكتب سؤالك عن نفسك",autocomplete:"off"});box.append(el("label",{for:"cq"},"سؤالك"),qi,el("div",{cls:"row",style:"margin-top:10px"},el("button",{cls:"sec",type:"button",on:{click:()=>{const t=qi.value.trim();if(!t)return;me.q={r:R,t:t.slice(0,90)};push();render(true)}}},"اعتمد السؤال")));qi.focus()};
+   open.onclick=()=>{box.textContent="";const qi=el("input",{type:"text",id:"cq",maxlength:"90",placeholder:G(ms,"اكتب سؤال عن نفسك","اكتبي سؤال عن نفسك"),autocomplete:"off"});box.append(el("label",{for:"cq"},"سؤالك"),qi,el("div",{cls:"row",style:"margin-top:10px"},el("button",{cls:"sec",type:"button",on:{click:()=>{const t=qi.value.trim();if(!t)return;me.q={r:R,t:t.slice(0,90)};push();render(true)}}},"اعتمد السؤال")));qi.focus()};
    box.append(open);st.append(box)}
-  if(!amSubj||oA==null)st.append(el("button",{cls:"ghost",type:"button",on:{click:()=>{me.r=R+1;push();render(true)}}},"تخطّ السؤال"));
+  if(!amSubj||oA==null)st.append(el("button",{cls:"ghost",type:"button",on:{click:()=>{me.r=R+1;push();render(true)}}},G(ms,"تخطّ السؤال","تخطّي السؤال")));
   return}
- if(oA==null){st.append(el("p",{cls:"hint"},"إجابتك: "+myA));waiting(st,"بانتظار إجابة "+n[3-me.s]+"…");return}
+ if(oA==null){st.append(el("p",{cls:"hint"},"إجابتك: "+myA));waiting(st,"بانتظار إجابة "+n[os]+"…");return}
 
  const sA=amSubj?myA:oA,gA=amSubj?oA:myA;
- st.append(el("div",{cls:"ans"},el("div",{},el("small",{},"الصح عند "+n[subj]),el("b",{},sA)),el("div",{},el("small",{},"تخمين "+n[3-subj]),el("b",{},gA))));
+ st.append(el("div",{cls:"ans"},el("div",{},el("small",{},"الصح عند "+n[subj]),el("b",{},sA)),el("div",{},el("small",{},G(gs,"تخمين ","تخمين ")+n[gs]),el("b",{},gA))));
  if(v==null){
   if(amSubj&&norm(sA)===norm(gA)){me.v={r:R,ok:true};push();setTimeout(()=>render(true));return}
-  if(amSubj){st.append(el("p",{cls:"hint"},"أنت الحكم: تخمينه صح؟"),el("div",{cls:"row"},el("button",{cls:"pri",type:"button",on:{click:()=>{me.v={r:R,ok:true};push();render(true)}}},"صح ✓"),el("button",{cls:"sec",type:"button",on:{click:()=>{me.v={r:R,ok:false};push();render(true)}}},"غلط ✗")))}
+  if(amSubj){st.append(el("p",{cls:"hint"},G(ms,"أنت الحكم: تخمينها صح؟","أنتِ الحكم: تخمينه صح؟")),el("div",{cls:"row"},el("button",{cls:"pri",type:"button",on:{click:()=>{me.v={r:R,ok:true};push();render(true)}}},"صح ✓"),el("button",{cls:"sec",type:"button",on:{click:()=>{me.v={r:R,ok:false};push();render(true)}}},"غلط ✗")))}
   else waiting(st,"بانتظار حكم "+n[subj]+"…");
   return}
- const loser=v?subj:3-subj;
- const dare=D[dO[R%D.length]];
+ const next=el("button",{cls:"pri",type:"button",style:"width:100%",on:{click:()=>{me.r=R+1;push();render(true)}}},"الجولة الجاية");
+ if(v){st.append(el("div",{cls:"res"},el("h2",{},n[gs]+G(gs," خمّن صح!"," خمّنت صح!")),el("p",{cls:"hint",style:"margin:6px 0 0"},"ما فيه أمر هالجولة 🌷")),el("div",{style:"height:16px"}),next);return}
+ const dare=fill(D[dO[R%D.length]][gs-1],n,gs);
  const box=el("div",{cls:"dare"},dare);
- st.append(el("div",{cls:"res"},el("h2",{},v?n[3-subj]+" خمّن صح!":n[3-subj]+" غلط!"),el("p",{cls:"hint",style:"margin:6px 0 0"},"الأمر على "+n[loser]+(loser===me.s?" (أنت)":""))),box,el("button",{cls:"pri",type:"button",style:"width:100%",on:{click:()=>{me.r=R+1;push();render(true)}}},"الجولة الجاية"));
- if(animR!==R&&!matchMedia("(prefers-reduced-motion:reduce)").matches){animR=R;box.classList.add("spin");let i=0;const t=setInterval(()=>{box.textContent=D[Math.floor(Math.random()*D.length)];if(++i>14){clearInterval(t);box.classList.remove("spin");box.textContent=dare}},80)}else animR=R}
+ st.append(el("div",{cls:"res"},el("h2",{},n[gs]+G(gs," غلط!"," غلطت!")),el("p",{cls:"hint",style:"margin:6px 0 0"},"الأمر على "+n[gs]+(gs===me.s?G(ms," (أنت)"," (أنتِ)"):""))),box,next);
+ if(animR!==R&&!matchMedia("(prefers-reduced-motion:reduce)").matches){animR=R;box.classList.add("spin");let i=0;const t=setInterval(()=>{box.textContent=fill(D[Math.floor(Math.random()*D.length)][gs-1],n,gs);if(++i>14){clearInterval(t);box.classList.remove("spin");box.textContent=dare}},80)}else animR=R}
 
 render(true);
 if(me.s&&me.n&&me.code)connect();
